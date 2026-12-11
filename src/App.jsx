@@ -27,6 +27,7 @@ function App() {
   })
   const [name, setName] = useState('')
   const [choices, setChoices] = useState(() => categories.map(() => ''))
+  const [currentStep, setCurrentStep] = useState(0)
   const [copied, setCopied] = useState(false)
 
   function submitVote(event) {
@@ -39,6 +40,13 @@ function App() {
     }
     localStorage.setItem(storageKey, JSON.stringify(newVote))
     setVote(newVote)
+  }
+
+  function goToNextStep() {
+    const nameInput = document.querySelector('#voter')
+    const choiceInput = document.querySelector(`#choice-${currentStep}`)
+    if (!nameInput.reportValidity() || !choiceInput.reportValidity()) return
+    setCurrentStep((step) => Math.min(categories.length - 1, step + 1))
   }
 
   function summary() {
@@ -63,27 +71,37 @@ function App() {
         {!vote ? (
           <form onSubmit={submitVote}>
             <div className="card">
-              <h2>Sua cédula</h2>
               <label htmlFor="voter">Seu nome</label>
               <input id="voter" value={name} onChange={(event) => setName(event.target.value)} maxLength="100" placeholder="Digite seu nome" required />
             </div>
             <section className="category-section">
-              <h2>Categorias</h2>
+              <div className="category-heading">
+                <div>
+                  <p className="eyebrow">Categoria {currentStep + 1} de {categories.length}</p>
+                  <h2>{categories[currentStep][0]}</h2>
+                </div>
+                <span className="step-count">{String(currentStep + 1).padStart(2, '0')}</span>
+              </div>
               <p className="muted">Escolha uma sugestão ou digite outra opção.</p>
-              <div className="grid">
-                {categories.map(([category, suggestions], index) => (
-                  <div className="card" key={category}>
-                    <label htmlFor={`choice-${index}`}>{category}</label>
-                    <input id={`choice-${index}`} list={`suggestions-${index}`} value={choices[index]} onChange={(event) => setChoices(choices.map((choice, choiceIndex) => choiceIndex === index ? event.target.value : choice))} placeholder="Digite sua escolha" required />
-                    <datalist id={`suggestions-${index}`}>
-                      {suggestions.map((suggestion) => <option value={suggestion} key={suggestion} />)}
-                    </datalist>
-                  </div>
-                ))}
+              <div className="carousel">
+                <div className="card category-card">
+                  <label htmlFor={`choice-${currentStep}`}>Seu voto</label>
+                  <input id={`choice-${currentStep}`} list={`suggestions-${currentStep}`} value={choices[currentStep]} onChange={(event) => setChoices(choices.map((choice, choiceIndex) => choiceIndex === currentStep ? event.target.value : choice))} placeholder="Digite sua escolha" required />
+                  <datalist id={`suggestions-${currentStep}`}>
+                    {categories[currentStep][1].map((suggestion) => <option value={suggestion} key={suggestion} />)}
+                  </datalist>
+                </div>
+              </div>
+              <div className="carousel-actions">
+                <button type="button" className="secondary-button" onClick={() => setCurrentStep((step) => Math.max(0, step - 1))} disabled={currentStep === 0}>Anterior</button>
+                {currentStep < categories.length - 1 ? (
+                  <button type="button" onClick={goToNextStep}>Próxima categoria</button>
+                ) : (
+                  <button type="submit">Registrar meu voto</button>
+                )}
               </div>
             </section>
-            <button type="submit">Registrar meu voto</button>
-            <p className="muted">Um voto por navegador. Depois de registrado, não será possível votar novamente.</p>
+            <p className="muted">Você pode voltar e alterar qualquer escolha antes de registrar. Depois do envio, não será possível votar novamente neste navegador.</p>
           </form>
         ) : (
           <section className="card receipt">
