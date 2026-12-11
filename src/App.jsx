@@ -14,6 +14,19 @@ const categories = [
   'Menção Honrosa',
 ]
 
+const categoryDescriptions = {
+  'Jogo do ano': 'O jogo que mais se destacou no geral e foi sua experiência favorita.',
+  'Melhor Narrativa': 'A história, os personagens e a forma como o jogo conta sua narrativa.',
+  'Melhor Direção de Arte': 'O visual, o design, os cenários e a identidade artística do jogo.',
+  'Melhor Música': 'A trilha sonora e as músicas que mais marcaram sua experiência.',
+  'Melhor Performance': 'A atuação ou interpretação mais marcante de um personagem.',
+  'Jogo Impactante': 'O jogo que mais provocou reflexão, emoção ou deixou uma marca em você.',
+  'Melhor Ação/Aventura': 'O jogo com a melhor combinação de exploração, ação e aventura.',
+  'Melhor RPG': 'O RPG com a melhor evolução de personagem, mundo, escolhas ou sistemas.',
+  'Melhor Adaptação': 'A melhor adaptação de um jogo para filme, série, animação ou outra mídia.',
+  'Menção Honrosa': 'Um jogo especial que merece ser lembrado, mesmo fora das outras categorias.',
+}
+
 function App() {
   const [vote, setVote] = useState(null)
   const [name, setName] = useState('')
@@ -70,6 +83,7 @@ function App() {
                 {categories.map((category, index) => (
                   <div className="card" key={category}>
                     <label htmlFor={`choice-${index}`}>{category}</label>
+                    <p className="category-description">{categoryDescriptions[category]}</p>
                     <input id={`choice-${index}`} value={choices[index]} onChange={(event) => updateChoice(index, event.target.value)} placeholder="Digite sua escolha" required />
                   </div>
                 ))}
@@ -86,6 +100,7 @@ function App() {
           </section>
         )}
       </main>
+      <footer className="easter-egg">zoka, esse layout é pra você</footer>
     </>
   )
 }
