@@ -12,6 +12,7 @@ const categories = [
   'Melhor RPG',
   'Melhor Adaptação',
   'Menção Honrosa',
+  'Pior Jogo do Ano',
 ]
 
 const categoryDescriptions = {
@@ -25,6 +26,7 @@ const categoryDescriptions = {
   'Melhor RPG': 'O RPG com a melhor evolução de personagem, mundo, escolhas ou sistemas.',
   'Melhor Adaptação': 'A melhor adaptação de um jogo para filme, série, animação ou outra mídia.',
   'Menção Honrosa': 'Um jogo especial que merece ser lembrado, mesmo fora das outras categorias.',
+  'Pior Jogo do Ano': 'O jogo que mais decepcionou, irritou ou ficou abaixo das expectativas em 2026.',
 }
 
 function App() {
